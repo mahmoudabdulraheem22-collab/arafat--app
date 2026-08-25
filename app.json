@@ -1,42 +1,75 @@
 {
   "expo": {
-    "name": "arafat-app-new",
-    "slug": "arafat-app-new",
+    "name": "عرفات",
+    "slug": "arafat",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "arafatappnew",
-    "userInterfaceStyle": "automatic",
+    "icon": "./assets/images/arafat-logo.png",
+    "scheme": "arafat",
+    "userInterfaceStyle": "light",
+    "locales": {
+      "ar": "./locales/ar.json"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.arafat.app",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "ar",
+        "ExpoLocalization_supportsRTL": true,
+        "ExpoLocalization_forcesRTL": true,
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "يُستخدم موقعك لعرض موضعك على الخريطة وحساب مواقيت الصلاة داخل التطبيق."
+      }
     },
     "android": {
+      "package": "com.arafat.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#0B5F3A",
+        "foregroundImage": "./assets/images/arafat-logo.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/arafat-logo.png"
     },
     "plugins": [
       "expo-router",
+      "expo-localization",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "يُستخدم موقعك لعرض موضعك على الخريطة وحساب مواقيت الصلاة داخل التطبيق.",
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
+        }
+      ],
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/arafat-logo.png",
+          "imageWidth": 220,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#0B5F3A"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "supportsRTL": true,
+      "forcesRTL": true,
+      "router": {},
+      "eas": {
+        "projectId": "a8e2d3e5-5274-4590-9634-2554daea5314"
+      }
     }
   }
 }

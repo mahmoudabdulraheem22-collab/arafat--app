@@ -1,68 +1,89 @@
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import { Tabs } from 'expo-router';
+import { Platform } from 'react-native';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { TabBarIcon } from '@/components/navigation/TabBarIcon';
+import { colors } from '@/theme/colors';
+import { fontFamilies } from '@/theme/typography';
+import { layout } from '@/theme/spacing';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
+        headerShown: false,
+        tabBarActiveTintColor: colors.tabBar.active,
+        tabBarInactiveTintColor: colors.tabBar.inactive,
+        tabBarLabelStyle: {
+          fontFamily: fontFamilies.sansMedium,
+          fontSize: 9,
+        },
+        tabBarStyle: {
+          backgroundColor: colors.tabBar.background,
+          borderTopColor: colors.tabBar.border,
+          borderTopWidth: 1,
+          height: Platform.OS === 'ios' ? layout.tabBarHeight + 18 : layout.tabBarHeight + 8,
+          paddingTop: 6,
+          paddingBottom: Platform.OS === 'ios' ? 18 : 8,
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: 'الرئيسية',
+          tabBarIcon: ({ color }) => <TabBarIcon name="home-outline" color={color} size={22} />,
+          tabBarAccessibilityLabel: 'الرئيسية',
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="rituals"
         options={{
-          title: 'Tab Two',
+          title: 'مناسكي',
+          tabBarIcon: ({ color }) => <TabBarIcon name="book-outline" color={color} size={22} />,
+          tabBarAccessibilityLabel: 'مناسكي',
+        }}
+      />
+      <Tabs.Screen
+        name="map"
+        options={{
+          title: 'موقعي',
+          tabBarIcon: ({ color }) => <TabBarIcon name="map-outline" color={color} size={22} />,
+          tabBarAccessibilityLabel: 'موقعي',
+        }}
+      />
+      <Tabs.Screen
+        name="assistant"
+        options={{
+          title: 'عرفات',
           tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
+            <TabBarIcon name="chatbubbles-outline" color={color} size={22} />
           ),
+          tabBarAccessibilityLabel: 'عرفات',
+        }}
+      />
+      <Tabs.Screen
+        name="adhkar"
+        options={{
+          title: 'أذكاري',
+          tabBarIcon: ({ color }) => (
+            <TabBarIcon name="heart-outline" color={color} size={22} />
+          ),
+          tabBarAccessibilityLabel: 'أذكاري',
+        }}
+      />
+      <Tabs.Screen
+        name="prayer"
+        options={{
+          title: 'صلاتي',
+          tabBarIcon: ({ color }) => <TabBarIcon name="time-outline" color={color} size={22} />,
+          tabBarAccessibilityLabel: 'صلاتي',
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'حسابي',
+          tabBarIcon: ({ color }) => <TabBarIcon name="person-outline" color={color} size={22} />,
+          tabBarAccessibilityLabel: 'حسابي',
         }}
       />
     </Tabs>

@@ -1,17 +1,30 @@
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Text, View } from '@/components/Themed';
+import { AppText } from '@/components/ui/AppText';
+import { AppButton } from '@/components/ui/AppButton';
+import { colors } from '@/theme/colors';
+import { spacing } from '@/theme/spacing';
+import { useRouter } from 'expo-router';
 
 export default function NotFoundScreen() {
+  const router = useRouter();
+
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
+      <Stack.Screen options={{ title: 'غير موجود' }} />
       <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
+        <AppText variant="title" align="center">
+          هذه الشاشة غير موجودة
+        </AppText>
+        <AppText variant="body" color={colors.text.secondary} align="center">
+          تحقق من الرابط أو عد إلى الرئيسية.
+        </AppText>
+        <AppButton label="الرئيسية" onPress={() => router.replace('/')} />
         <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
+          <AppText variant="label" color={colors.brand.green} align="center">
+            عرفات
+          </AppText>
         </Link>
       </View>
     </>
@@ -23,18 +36,11 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    padding: spacing.xl,
+    gap: spacing.md,
+    backgroundColor: colors.background.primary,
   },
   link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
+    marginTop: spacing.xs,
   },
 });
