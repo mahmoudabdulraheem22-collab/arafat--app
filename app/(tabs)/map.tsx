@@ -30,6 +30,9 @@ import { DEFAULT_MAP_CENTER } from '@/services/maps/tileConfig';
 import { MapCamera, MapJourneyRegion, MapPlace } from '@/types/maps';
 import { spacing } from '@/theme/spacing';
 
+/** الخريطة التفاعلية الرسمية للحرمين الشريفين (هيئة العناية بشؤون الحرمين). */
+const HARAMAIN_MAP_URL = 'https://maps.alharamain.gov.sa/navQ/default-kiosk/3?lang=ar';
+
 export default function MapScreen() {
   const params = useLocalSearchParams<{
     placeId?: string;
@@ -216,6 +219,16 @@ export default function MapScreen() {
 
       <RegionTabs value={region} onChange={onRegionChange} />
 
+      <Pressable
+        onPress={() => Linking.openURL(HARAMAIN_MAP_URL)}
+        style={({ pressed }) => [styles.haramainBtn, pressed && styles.haramainBtnPressed]}
+        accessibilityRole="link"
+        accessibilityLabel="فتح الخريطة التفاعلية الرسمية للحرمين">
+        <AppText variant="label" color={MAP_COLORS.SURFACE}>
+          الخريطة التفاعلية للحرمين ↗
+        </AppText>
+      </Pressable>
+
       <View style={styles.inlineLegend}>
         {REGION_LEGEND_ENTRIES.map((e) => (
           <View key={e.key} style={styles.legendChip}>
@@ -349,6 +362,21 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: 2,
     minHeight: 48,
+  },
+  haramainBtn: {
+    marginHorizontal: spacing.md,
+    marginTop: spacing.xs,
+    marginBottom: spacing.xs,
+    backgroundColor: MAP_COLORS.PRIMARY_GREEN,
+    borderRadius: 12,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  haramainBtnPressed: {
+    opacity: 0.85,
   },
   inlineLegend: {
     flexDirection: 'row-reverse',
