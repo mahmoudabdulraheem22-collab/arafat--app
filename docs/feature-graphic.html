@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Feature Graphic — عرفات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#222; display:flex; flex-direction:column;
+    align-items:center; gap:24px; padding:40px 20px;
+    font-family:'Cairo',system-ui,sans-serif;
+  }
+  .hint { color:#bbb; font-size:14px; text-align:center; max-width:1024px; line-height:1.8; }
+  .hint code { background:#333; padding:2px 8px; border-radius:4px; color:#e8c97a; }
+
+  /* Exact Google Play feature graphic size */
+  .fg {
+    width:1024px; height:500px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#08472C 0%,#0B5F3A 45%,#0E7346 100%);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 78px; flex-shrink:0;
+  }
+
+  /* Subtle geometric islamic pattern */
+  .fg::before {
+    content:''; position:absolute; inset:0; opacity:.13;
+    background-image:
+      repeating-linear-gradient(45deg, #C4A35A 0 1.5px, transparent 1.5px 42px),
+      repeating-linear-gradient(-45deg, #C4A35A 0 1.5px, transparent 1.5px 42px);
+  }
+  /* Warm glow behind the mark */
+  .fg::after {
+    content:''; position:absolute; left:-140px; top:50%; transform:translateY(-50%);
+    width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle,rgba(196,163,90,.30) 0%,transparent 68%);
+  }
+
+  .text { position:relative; z-index:2; max-width:560px; }
+  .title {
+    font-family:'Amiri',serif; font-weight:700; font-size:92px; line-height:1;
+    color:#FFFDF8; letter-spacing:-1px;
+    text-shadow:0 3px 22px rgba(0,0,0,.28);
+  }
+  .rule {
+    width:120px; height:4px; border-radius:2px; margin:20px 0 18px;
+    background:linear-gradient(90deg,#C4A35A,rgba(196,163,90,0));
+  }
+  .tagline {
+    font-size:30px; font-weight:600; color:#F5EDD8; line-height:1.5;
+  }
+  .features {
+    display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;
+  }
+  .chip {
+    background:rgba(255,253,248,.13);
+    border:1.5px solid rgba(196,163,90,.55);
+    color:#F5EDD8; font-size:18px; font-weight:600;
+    padding:8px 20px; border-radius:999px;
+    backdrop-filter:blur(2px);
+  }
+
+  .brand {
+    display:flex; align-items:center; gap:10px; margin-top:26px;
+    font-size:17px; letter-spacing:.3px;
+  }
+  .brand-name { color:#C4A35A; font-weight:700; }
+  .brand-dot  { color:rgba(245,237,216,.45); }
+  .brand-site { color:rgba(245,237,216,.72); font-weight:400; direction:ltr; }
+
+  /* Kaaba-inspired emblem */
+  .mark { position:relative; z-index:2; margin-left:14px; }
+  .emblem {
+    width:270px; height:270px; border-radius:38px;
+    background:linear-gradient(150deg,#FFFDF8 0%,#F5EDD8 100%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 22px 60px rgba(0,0,0,.36), 0 0 0 3px rgba(196,163,90,.5);
+  }
+</style>
+</head>
+<body>
+
+<div class="hint">
+  مقاس Google Play الرسمي: <code>1024 × 500</code> — صوّر المستطيل التالي فقط (screenshot)
+  واحفظه كـ PNG.
+</div>
+
+<div class="fg" id="fg">
+  <div class="text">
+    <div class="title">عرفات</div>
+    <div class="rule"></div>
+    <div class="tagline">الرفيق الذكي لخدمة ضيوف الرحمن</div>
+    <div class="features">
+      <span class="chip">المناسك خطوة بخطوة</span>
+      <span class="chip">أدعية وأذكار</span>
+      <span class="chip">يعمل دون إنترنت</span>
+    </div>
+    <div class="brand">
+      <span class="brand-name">منصة عرفة</span>
+      <span class="brand-dot">•</span>
+      <span class="brand-site">rafiqumrah.com</span>
+    </div>
+  </div>
+
+  <div class="mark">
+    <div class="emblem">
+      <svg width="168" height="168" viewBox="0 0 168 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Kaaba cube -->
+        <rect x="42" y="58" width="84" height="80" rx="5" fill="#0B5F3A"/>
+        <!-- Kiswah gold band -->
+        <rect x="42" y="82" width="84" height="15" fill="#C4A35A"/>
+        <!-- Door -->
+        <rect x="94" y="104" width="19" height="34" rx="2.5" fill="#C4A35A"/>
+        <!-- Top rim -->
+        <rect x="38" y="52" width="92" height="9" rx="4.5" fill="#08472C"/>
+        <!-- Tawaf arc -->
+        <path d="M24 138 A62 62 0 0 1 144 138" stroke="#C4A35A" stroke-width="4.5"
+              stroke-linecap="round" fill="none" opacity=".62"/>
+        <!-- Crescent -->
+        <path d="M84 14 A17 17 0 1 0 96 40 A13.5 13.5 0 1 1 84 14Z" fill="#C4A35A"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="hint">
+  نصيحة: في المتصفح اضغط <code>F12</code> ← اختر العنصر <code>.fg</code> ← كليك يمين ←
+  <code>Capture node screenshot</code> — بيحفظه بالمقاس الصحيح تمامًا.
+</div>
+
+</body>
+</html>
