@@ -24,7 +24,7 @@
     },
     "android": {
       "package": "com.arafat.app",
-      "versionCode": 6,
+      "versionCode": 7,
       "adaptiveIcon": {
         "backgroundColor": "#0B5F3A",
         "foregroundImage": "./assets/images/arafat-logo.png"
