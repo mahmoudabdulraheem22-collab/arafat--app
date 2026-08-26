@@ -7,14 +7,12 @@ import { Screen } from '@/components/ui/Screen';
 import { AppText } from '@/components/ui/AppText';
 import { Card } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/ProgressBar';
-import { AppButton } from '@/components/ui/AppButton';
 import {
   getJourneyStageCount,
   getStepsForJourney,
   ritualJourneys,
 } from '@/data/rituals';
 import { getRitualProgress } from '@/services/rituals/progress';
-import { RitualJourneyId } from '@/types/ritualGuide';
 import { colors } from '@/theme/colors';
 import { spacing, radii, layout } from '@/theme/spacing';
 
@@ -80,14 +78,16 @@ export default function RitualsScreen() {
                     {started ? (
                       <ProgressBar progress={percent} accessibilityLabel="تقدم الرحلة" />
                     ) : null}
-                    <AppButton
-                      label={started ? 'متابعة' : 'ابدأ'}
-                      variant={started ? 'primary' : 'gold'}
-                      onPress={() =>
-                        router.push(`/rituals/${journey.id as RitualJourneyId}` as Href)
-                      }
-                      style={styles.cta}
-                    />
+                    <View
+                      pointerEvents="none"
+                      style={[styles.cta, started ? styles.ctaPrimary : styles.ctaGold]}>
+                      <AppText
+                        variant="button"
+                        color={started ? colors.text.inverse : colors.text.primary}
+                        align="center">
+                        {started ? 'متابعة' : 'ابدأ'}
+                      </AppText>
+                    </View>
                   </View>
                 </View>
               </Card>
@@ -131,6 +131,18 @@ const styles = StyleSheet.create({
   },
   cta: {
     marginTop: spacing.xs,
+    minHeight: layout.minTouchTarget,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ctaPrimary: {
+    backgroundColor: colors.brand.green,
+  },
+  ctaGold: {
+    backgroundColor: colors.brand.gold,
   },
   pressed: {
     opacity: 0.92,
