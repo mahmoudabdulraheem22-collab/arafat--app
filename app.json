@@ -2,7 +2,7 @@
   "expo": {
     "name": "عرفات",
     "slug": "arafat",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/arafat-logo.png",
     "scheme": "arafat",
@@ -24,6 +24,7 @@
     },
     "android": {
       "package": "com.arafat.app",
+      "versionCode": 6,
       "adaptiveIcon": {
         "backgroundColor": "#0B5F3A",
         "foregroundImage": "./assets/images/arafat-logo.png"
@@ -41,6 +42,19 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./node_modules/@expo-google-fonts/cairo/400Regular/Cairo_400Regular.ttf",
+            "./node_modules/@expo-google-fonts/cairo/500Medium/Cairo_500Medium.ttf",
+            "./node_modules/@expo-google-fonts/cairo/600SemiBold/Cairo_600SemiBold.ttf",
+            "./node_modules/@expo-google-fonts/cairo/700Bold/Cairo_700Bold.ttf",
+            "./node_modules/@expo-google-fonts/amiri/400Regular/Amiri_400Regular.ttf",
+            "./node_modules/@expo-google-fonts/amiri/700Bold/Amiri_700Bold.ttf"
+          ]
+        }
+      ],
       "expo-localization",
       [
         "expo-location",

@@ -156,7 +156,8 @@ export const HAJJ_PLACES: MapPlace[] = [
     relatedRitualStepIds: ['hajj_04_arafah'],
     ritualId: 'hajj_04_arafah',
     aliases: ['عرفة', 'Arafah', 'Mount Arafat'],
-    descriptionAr: 'مشعر عرفة؛ الوقوف بعرفة أعظم أركان الحج.',
+    descriptionAr:
+      'مشعر عرفة؛ الوقوف بعرفة أعظم أركان الحج، من ظهر يوم عرفة حتى الغروب في الذكر والدعاء. زيارة الجبل للتبرك ليست بدلًا عن الوقوف في حدود عرفة.',
     shortDescriptionAr: 'مشعر عرفة يوم الحج الأكبر.',
     recommendedZoom: 14,
     source: 'OpenStreetMap / Wikipedia — Mount Arafat',

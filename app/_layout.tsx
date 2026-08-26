@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { I18nManager } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -11,7 +10,6 @@ import {
   Cairo_700Bold,
 } from '@expo-google-fonts/cairo';
 import { Amiri_400Regular, Amiri_700Bold } from '@expo-google-fonts/amiri';
-import 'react-native-reanimated';
 
 import { ensureRtlLayout } from '@/hooks/useRtl';
 import { colors } from '@/theme/colors';
@@ -22,8 +20,7 @@ export const unstable_settings = {
   initialRouteName: '(tabs)',
 };
 
-SplashScreen.preventAutoHideAsync();
-ensureRtlLayout();
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -36,26 +33,25 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    if (error) throw error;
-  }, [error]);
-
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded]);
-
-  // Re-assert RTL after font load (native first-run may still need a reload)
-  useEffect(() => {
-    if (!I18nManager.isRTL) {
-      ensureRtlLayout();
-    }
+    ensureRtlLayout();
   }, []);
 
-  if (!loaded) {
-    return null;
-  }
+  useEffect(() => {
+    // Hide as soon as fonts settle OR fail — never block forever.
+    if (loaded || error) {
+      SplashScreen.hideAsync().catch(() => undefined);
+    }
+  }, [loaded, error]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      SplashScreen.hideAsync().catch(() => undefined);
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Always mount the navigator so a font hang cannot leave a blank process
+  // that Android kills as a crash loop.
   return (
     <>
       <StatusBar style="dark" />
@@ -64,7 +60,7 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: colors.background.primary },
           headerTintColor: colors.brand.green,
           headerTitleStyle: {
-            fontFamily: 'Cairo_600SemiBold',
+            fontFamily: loaded ? 'Cairo_600SemiBold' : undefined,
             color: colors.text.primary,
           },
           headerTitleAlign: 'center',

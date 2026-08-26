@@ -1,16 +1,12 @@
-import { I18nManager, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
 /**
- * Enable RTL for Arabic-first layout.
- * On native, a reload may be required the first time forceRTL flips.
+ * RTL for Arabic-first layout.
+ * Native RTL is forced via app.json (expo-localization) at build time.
+ * Do NOT call I18nManager.forceRTL at runtime on Android/iOS — it can
+ * trigger a reload/crash loop on first launch in release APKs.
  */
 export function ensureRtlLayout(): void {
-  if (!I18nManager.isRTL) {
-    I18nManager.allowRTL(true);
-    I18nManager.forceRTL(true);
-  }
-
-  // Web needs explicit direction on document when available
   if (Platform.OS === 'web' && typeof document !== 'undefined') {
     document.documentElement.setAttribute('dir', 'rtl');
     document.documentElement.setAttribute('lang', 'ar');

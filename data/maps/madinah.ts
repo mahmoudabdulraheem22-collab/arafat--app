@@ -138,9 +138,10 @@ export const MADINAH_PLACES: MapPlace[] = [
     journeys: ['umrah', 'hajj', 'madinah'],
     relatedRitualStepIds: ['umrah_02_ihram', 'hajj_02_ihram'],
     ritualId: 'umrah_02_ihram',
-    aliases: ['آبار علي', 'أبيار علي', 'Abyar Ali'],
-    descriptionAr: 'ميقات أهل المدينة ومن مرّ بها — الإحداثيات بحاجة تأكيد ميداني أدق.',
-    shortDescriptionAr: 'ميقات المدينة (تحت المراجعة).',
+    aliases: ['آبار علي', 'أبيار علي', 'Abyar Ali', 'ميقات المدينة'],
+    descriptionAr:
+      'ميقات أهل المدينة ومن مرّ بها (أبيار علي). جدول دليل المعتمر يذكر بعده عن مكة نحو ٤٥٠ كم. الإحداثيات تقريبية وتحتاج تأكيدًا ميدانيًا أدق.',
+    shortDescriptionAr: 'ميقات المدينة — نحو ٤٥٠ كم عن مكة.',
     source: 'Wikipedia — Dhu al-Hulayfah (approx.)',
     verificationStatus: 'needsVerification',
     needsReview: true,

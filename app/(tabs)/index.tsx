@@ -20,7 +20,7 @@ import { quickAccessItems } from '@/data/home/demo';
 import { APP_TAGLINE_AR } from '@/constants/app';
 import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/spacing';
-import { AI_DISCLAIMER_AR } from '@/services/ai/aiProvider';
+import { AI_DISCLAIMER_AR } from '@/constants/ai';
 
 export default function HomeScreen() {
   const router = useRouter();
